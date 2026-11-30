@@ -135,6 +135,9 @@ import json,sys
 d=json.load(open(sys.argv[1])); assert d['lastChangelogVersion']=='fixture-version'; assert d['fixturePi']['retain'] is True; assert 'npm:fixture-package' in d['packages'] and 'npm:pi-jev' in d['packages']
 PY
 expect 'Pi Jev package installed by command shim' test -f "$HOME_TEST/.pi/agent/npm/node_modules/pi-jev/package.json"
+expect 'Pi /audit-sync prompt matches repo source' cmp -s \
+  "$REPO_ROOT/config/pi/prompts/audit-sync.md" \
+  "$HOME_TEST/.pi/agent/prompts/audit-sync.md"
 expect 'AGY unrelated settings and deny preserved' python3 - "$HOME_TEST/.gemini/antigravity-cli/settings.json" <<'PY'
 import json,sys
 d=json.load(open(sys.argv[1])); assert d['model']['name']=='fixture-model'; assert d['trustedWorkspaces']==['fixture-workspace']; assert 'command(sudo *)' in d['permissions']['deny']; assert 'command(rm -rf *)' in d['permissions']['deny']; assert 'command(*)' in d['permissions']['allow']; assert 'mcp(pi-sandbox-jev)' in d['permissions']['allow']; assert d['fixtureAgy']=='keep'; assert 'mcp(pi-sandbox-jev/jev_evaluate)' in d['permissions']['allow']

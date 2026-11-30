@@ -172,6 +172,24 @@ else
 fi
 expect_eq "backup failure leaves target unchanged" "old content" "$(cat "$TMP/backup-target")"
 
+echo "== audit-sync prompt contract =="
+AUDIT_PROMPT="$DIR/../../config/pi/prompts/audit-sync.md"
+if grep -Eq 'pi-sandbox|\./install\.sh --all|tools/install/install-(pi|agy|skills)\.sh' "$AUDIT_PROMPT"; then
+  fail "prompt contains distributor-repo installer commands"
+else
+  pass "prompt has no distributor-repo installer commands"
+fi
+expect_prompt_contains() {
+  local label="$1" text="$2"
+  if grep -Fq "$text" "$AUDIT_PROMPT"; then pass "$label"; else fail "$label"; fi
+}
+expect_prompt_contains "prompt resolves current Git root" 'git rev-parse --show-toplevel'
+expect_prompt_contains "prompt forbids installer execution" 'Do not edit or write files; install, remove, or update software; run an installer or remediation command'
+expect_prompt_contains "prompt forbids agent sudo" 'Never invoke `sudo`'
+expect_prompt_contains "prompt defers desired state to user" 'stated requirement defines the desired state'
+expect_prompt_contains "prompt labels unresolved behavior" 'unresolved'
+expect_prompt_contains "prompt keeps audit details local" 'Do not send audit details, paths, diffs, or machine state to Jev or any external service'
+
 echo
 printf 'passed: %d, failed: %d\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]
