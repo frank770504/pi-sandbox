@@ -256,12 +256,13 @@ class Verifier:
         except OSError:
             pass
         self.result("Pi automatic Jev routing configured", jev_auto)
-        for skill in ("catch-up-project", "grill-me"):
+        for skill in ("catch-up-project", "grill-me", "coding-style"):
             self.check_link(REPO_ROOT / "skills/common" / skill, pi_dir / "skills" / skill, f"Pi common skill: {skill}")
         pi_snap = self.command([str(pi_dir / "bin/pi-snap"), "help"])
         self.result("pi-snap command works", bool(pi_snap and pi_snap.returncode == 0))
 
         print("== Antigravity ==")
+        self.check_equal_file(REPO_ROOT / "config/agy/GEMINI.md", home / ".gemini/GEMINI.md", "AGY managed file: GEMINI.md")
         agy_settings = self.load_json(agy_state / "settings.json", "AGY CLI settings JSON") or {}
         self.result("AGY editor mode", agy_settings.get("editor") == "vim")
         self.result("AGY dark color scheme", agy_settings.get("colorScheme") == "dark")
@@ -328,7 +329,7 @@ class Verifier:
                     break
         self.result("AGY Jev MCP server enabled", mcp_enabled)
         self.result("AGY MCP adapter built", (REPO_ROOT / "tools/antigravity/jev-mcp/dist/index.js").is_file())
-        for skill in ("catch-up-project", "grill-me"):
+        for skill in ("catch-up-project", "grill-me", "coding-style"):
             self.check_link(REPO_ROOT / "skills/common" / skill, agy_config_dir / "skills" / skill, f"AGY common skill: {skill}")
 
         mcp_config_arg = mcp_config if isinstance(mcp_config, dict) else {}

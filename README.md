@@ -112,6 +112,7 @@ tools/install/verify.sh [--no-external] [--strict-credentials]
 | Shared skills | `skills/common/` | Pi `~/.pi/agent/skills/`, AGY `~/.gemini/config/skills/` |
 | Pi Jev package | `npm:pi-jev` in settings; installed by `pi install` | `~/.pi/agent/npm/` |
 | Automatic Pi Jev | `config/pi/shell/jev-auto.sh` | managed block in `~/.bashrc` |
+| AGY global instructions | `config/agy/GEMINI.md` | `~/.gemini/GEMINI.md` |
 | AGY CLI settings/keybindings | `config/agy/*.template.json` | `~/.gemini/antigravity-cli/` |
 | AGY Jev plugin | `config/agy/plugin/pi-sandbox-jev/` | `~/.gemini/config/plugins/pi-sandbox-jev` |
 | AGY MCP adapter | `tools/antigravity/jev-mcp/` | local stdio MCP registration `pi-sandbox-jev` |

@@ -5,6 +5,7 @@ Canonical source: [`config/pi/AGENTS.md`](../../config/pi/AGENTS.md). Installed 
 The global instructions enforce:
 
 - Align → Plan → Decide for requests, with read-only inspection before approval.
+- Routing source-code tasks to the shared `coding-style` skill while deferring to target repository conventions and language idioms first, and skipping non-code tasks unless requested.
 - A bounded, privacy-minimized Jev planning evaluation for software-development tasks.
 - The repo's approval flow, deterministic test requirements, and advisory gate policy.
 - Explicit user permission before deleting files or overwriting existing content.

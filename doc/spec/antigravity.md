@@ -11,6 +11,8 @@ AGY's CLI state is under `~/.gemini/antigravity-cli/`:
 | `config/agy/settings.template.json` | `settings.json` | editor `vim`, dark color scheme, notifications, status line, shell-command allow/deny policy, Jev MCP allow rules |
 | `config/agy/keybindings.template.json` | `keybindings.json` | multiline input, Vim insert submit, conversation item rename/delete |
 
+Global AGY instructions are copied from `config/agy/GEMINI.md` to `~/.gemini/GEMINI.md` (backing up any differing existing file first), covering the approval workflow and routing source-code work to the shared `coding-style` skill.
+
 JSON settings are merged. The installer preserves the existing model, trusted workspaces, non-workspace access, and unrelated settings. The permission policy is appended additively to `permissions.allow` and `permissions.deny`:
 
 - allow `command(*)` (all shell commands) and `mcp(pi-sandbox-jev)`
@@ -27,7 +29,7 @@ The repo-managed plugin is `config/agy/plugin/pi-sandbox-jev/`, linked to `~/.ge
 - `skills/jev-development/SKILL.md`: detailed planning, validation, and advisory gate procedure.
 - `hooks.json`: `SessionStart` and first-invocation `PreInvocation` reminder hooks.
 
-Common `catch-up-project` and `grill-me` skills are linked from `skills/common/` into `~/.gemini/config/skills/`. Third-party code-review skills are pinned in [`tools/skills.lock`](../../tools/skills.lock). Existing common skill directories are preserved in `~/.pi-sandbox-backups/skills/` when explicitly migrated.
+Common `catch-up-project`, `grill-me`, and `coding-style` skills are linked from `skills/common/` into `~/.gemini/config/skills/`. Third-party code-review skills are pinned in [`tools/skills.lock`](../../tools/skills.lock). Existing common skill directories are preserved in `~/.pi-sandbox-backups/skills/` when explicitly migrated.
 
 ## Jev MCP adapter
 
@@ -43,4 +45,4 @@ A verified synthetic session successfully completed a Jev evaluation after retry
 
 ## User-managed AGY state
 
-The installer does not replace the user's model, workspace trust list, non-workspace access, OAuth credentials, session history, or unrelated global instructions. It appends the managed command allow/deny and Jev MCP allow rules to the existing permission lists without removing user rules. It removes only the marked repo-managed Jev block from `~/.gemini/GEMINI.md` (after backing the file up) because the plugin now owns that workflow rule. AGY login and trusted-workspace choices remain user actions.
+The installer does not replace the user's model, workspace trust list, non-workspace access, OAuth credentials, or session history. It appends the managed command allow/deny and Jev MCP allow rules to the existing permission lists without removing user rules. Global AGY instructions in `~/.gemini/GEMINI.md` are installed from `config/agy/GEMINI.md` (after backing up any differing file), while the Jev workflow rule lives in the plugin. AGY login and trusted-workspace choices remain user actions.

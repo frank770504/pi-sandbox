@@ -8,8 +8,11 @@ Common skill source of truth: [`skills/common/`](../../skills/common/). Install 
 |---|---|---|---|
 | `catch-up-project` | `skills/common/catch-up-project/SKILL.md` | `~/.pi/agent/skills/catch-up-project` | `~/.gemini/config/skills/catch-up-project` |
 | `grill-me` | `skills/common/grill-me/SKILL.md` | `~/.pi/agent/skills/grill-me` | `~/.gemini/config/skills/grill-me` |
+| `coding-style` | `skills/common/coding-style/SKILL.md` | `~/.pi/agent/skills/coding-style` | `~/.gemini/config/skills/coding-style` |
 
 The installer links both tools to the same source directories. It preserves existing real directories by default. `--migrate-existing` moves old directories intact to `~/.pi-sandbox-backups/skills/` before linking; the backup directory is private (mode `0700`) and outside AGY skill discovery paths.
+
+The `coding-style` skill provides language-agnostic, repository-first coding and design guidelines—deferring to existing repository conventions and target language idioms before general defaults—and is routed for code authoring, editing, refactoring, and review. Its description helps Pi select it when relevant, while brief global instructions (`config/pi/AGENTS.md` and `config/agy/GEMINI.md`) route coding work in Pi and AGY. This is instruction-level routing, not deterministic enforcement; the skill can also be invoked explicitly in Pi with `/skill:coding-style`.
 
 ## Pinned third-party skills
 

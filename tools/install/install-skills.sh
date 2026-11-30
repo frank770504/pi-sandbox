@@ -196,7 +196,7 @@ ensure_common_agy() {
 
 # Provision common skills from their single repo source. Existing copies are
 # never replaced without the explicit migration option.
-for skill in catch-up-project grill-me; do
+for skill in catch-up-project grill-me coding-style; do
   source="$REPO_ROOT/skills/common/$skill"
   [ -f "$source/SKILL.md" ] || die "common skill source missing: $source/SKILL.md"
   ensure_link "$source" "$PI_SKILLS/$skill" "Pi common skill $skill"

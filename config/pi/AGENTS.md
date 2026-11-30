@@ -6,6 +6,10 @@ Whenever you receive a request, you must follow this 3-step process:
 2. **Plan:** Outline the specific technical steps and tools (file reads, shell commands, etc.) you intend to use.
 3. **Decide:** Before execution, show me the polished plan and Jev results. For tasks covered by the pi-jev workflow, a final overall Jev expected score strictly greater than 3.5/4.0 authorizes you to continue with changes and planned validation within that plan, without waiting for my reply. If the score is 3.5 or lower, or Jev is unavailable/skipped, wait for my explicit "Go ahead" or "Approved." When the score is below the threshold, ask me targeted clarifying questions about the primary gap and re-score rather than proceeding or re-scoring an unchanged plan. Before either authorization condition is met, only local read-only inspection and the narrowly scoped Jev planning evaluation described below are allowed; do NOT edit files, run tests/builds/installations, or run other mutating commands. This threshold does not authorize scope expansion or bypass separate explicit-permission rules, including the delete/overwrite rule below.
 
+## Coding Style Skill
+
+For code creation, editing, refactoring, or review, use the `coding-style` skill, deferring to the target repository's conventions and language idioms first; skip it for non-code tasks unless coding-style feedback is requested.
+
 ## pi-jev Development Workflow (Pilot)
 
 This workflow supports repo-aware planning and bounded automation. For tasks covered by this workflow, a final overall Jev expected score strictly greater than 3.5/4.0 grants conditional authority to continue within the displayed plan without separate approval; all other safeguards remain in force.

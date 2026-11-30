@@ -23,8 +23,16 @@ mkdir -p "$CLEAN"
 HOME="$CLEAN" bash "$DIR/install-skills.sh" --no-external >/dev/null 2>&1
 expect 'clean Pi catch-up link' linked_to "$CLEAN/.pi/agent/skills/catch-up-project" "$REPO_ROOT/skills/common/catch-up-project"
 expect 'clean Pi grill-me link' linked_to "$CLEAN/.pi/agent/skills/grill-me" "$REPO_ROOT/skills/common/grill-me"
+expect 'clean Pi coding-style link' linked_to "$CLEAN/.pi/agent/skills/coding-style" "$REPO_ROOT/skills/common/coding-style"
 expect 'clean AGY catch-up link' linked_to "$CLEAN/.gemini/config/skills/catch-up-project" "$REPO_ROOT/skills/common/catch-up-project"
 expect 'clean AGY grill-me link' linked_to "$CLEAN/.gemini/config/skills/grill-me" "$REPO_ROOT/skills/common/grill-me"
+expect 'clean AGY coding-style link' linked_to "$CLEAN/.gemini/config/skills/coding-style" "$REPO_ROOT/skills/common/coding-style"
+STYLE_SKILL="$REPO_ROOT/skills/common/coding-style/SKILL.md"
+expect 'coding-style skill has matching name' grep -Fqx 'name: coding-style' "$STYLE_SKILL"
+expect 'coding-style description scopes source-code work' grep -Fq 'creating, editing, refactoring,' "$STYLE_SKILL"
+expect 'coding-style description excludes unrelated tasks' grep -Fq 'Do not load for documentation-only' "$STYLE_SKILL"
+expect 'Pi global instructions route code work to coding-style' grep -Fq 'use the `coding-style` skill' "$REPO_ROOT/config/pi/AGENTS.md"
+expect 'AGY global instructions route code work to coding-style' grep -Fq 'load and apply the `coding-style` skill' "$REPO_ROOT/config/agy/GEMINI.md"
 
 HOME="$CLEAN" bash "$DIR/install-skills.sh" --no-external >/dev/null 2>&1
 expect 'second run unchanged' [ "$?" -eq 0 ]

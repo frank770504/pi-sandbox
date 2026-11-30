@@ -8,8 +8,8 @@
 #   --check    report drift, write nothing, exit non-zero if out of date
 #   --build    rebuild/typecheck/test the Jev MCP adapter even if dist exists
 #
-# Manages: CLI settings merge, keybindings merge, the Jev plugin (rule + hooks),
-# removal of the legacy managed GEMINI.md rule block, the MCP registration, and
+# Manages: CLI settings merge, keybindings merge, global GEMINI.md instructions,
+# the Jev plugin (rule + hooks), the MCP registration, and
 # the adapter build. The command allow/deny policy and named Jev MCP allow rules
 # are appended additively to permissions.allow and permissions.deny. Model,
 # non-workspace access, and trusted workspaces are preserved.
@@ -49,9 +49,6 @@ MCP_ENTRY="$MCP_DIR/dist/index.js"
 MCP_NAME="pi-sandbox-jev"
 DEFAULT_KEY_FILE="$HOME/.config/typesafe/jev_api_key"
 
-RULE_BEGIN="<!-- BEGIN pi-sandbox Jev-assisted development workflow -->"
-RULE_END="<!-- END pi-sandbox Jev-assisted development workflow -->"
-
 info "Antigravity config install into $AGY_STATE"
 
 # 1. CLI settings: merge managed keys only.
@@ -71,8 +68,8 @@ install_json_merge "$REPO_ROOT/config/agy/plugin-enable.template.json" "$AGY_CON
 # 4. Plugin bundle: always-on rule + hooks, enabled by default.
 install_link "$PLUGIN_SOURCE" "$PLUGIN_TARGET" "agy Jev plugin"
 
-# 5. Migrate the old hand-edited rule block out of GEMINI.md (idempotent).
-remove_block "$GEMINI" "$RULE_BEGIN" "$RULE_END" "GEMINI.md legacy Jev rule block"
+# 5. Global instructions: copy repo-managed GEMINI.md (backs up differing file first).
+install_copy "$REPO_ROOT/config/agy/GEMINI.md" "$GEMINI" 0644 "GEMINI.md"
 
 # 6. MCP registration: keep an existing registration untouched; register only
 # when missing. (The named Jev server/tools are already allowed by the merge in

@@ -138,6 +138,9 @@ expect 'Pi Jev package installed by command shim' test -f "$HOME_TEST/.pi/agent/
 expect 'Pi global AGENTS.md matches repo source' cmp -s \
   "$REPO_ROOT/config/pi/AGENTS.md" \
   "$HOME_TEST/.pi/agent/AGENTS.md"
+expect 'AGY global GEMINI.md matches repo source' cmp -s \
+  "$REPO_ROOT/config/agy/GEMINI.md" \
+  "$HOME_TEST/.gemini/GEMINI.md"
 expect 'Pi does not install unsupported singular AGENT.md' test ! -e "$HOME_TEST/.pi/agent/AGENT.md"
 expect 'Pi /audit-sync prompt matches repo source' cmp -s \
   "$REPO_ROOT/config/pi/prompts/audit-sync.md" \
