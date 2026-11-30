@@ -26,7 +26,7 @@ External clones default to `~/Code/3party`; set `PI_SANDBOX_SKILLS_ROOT` to choo
 ## Pi- and AGY-specific skills
 
 - AGY Jev development skill: `config/agy/plugin/pi-sandbox-jev/skills/jev-development/SKILL.md`, loaded through the enabled plugin.
-- Pi Jev workflow is documented in `config/pi/AGENT.md`; the Pi `pi-jev` package provides Jev commands and tools.
+- Pi Jev workflow is documented in `config/pi/AGENTS.md`; the Pi `pi-jev` package provides Jev commands and tools.
 - The code-review skill is linked into both tools from one pinned clone.
 
 ## Safety and backups

@@ -10,7 +10,7 @@ This repo describes and installs repo-managed Pi and Antigravity configuration. 
 |---|---|---|
 | [bootstrap.md](bootstrap.md) | Prerequisites, clean setup, verification, secrets, trust, migrations | `README.md`, `install.sh`, `tools/install/` |
 | [settings.md](settings.md) | Pi defaults, trust, provider auth boundary, automatic Jev | `config/pi/settings.template.json`, `.pi/settings.json`, `~/.pi/agent/settings.json` |
-| [agent-instructions.md](agent-instructions.md) | Global Pi instructions and workflow | `config/pi/AGENT.md` → `~/.pi/agent/AGENT.md` |
+| [agent-instructions.md](agent-instructions.md) | Global Pi instructions and workflow | `config/pi/AGENTS.md` → `~/.pi/agent/AGENTS.md` |
 | [keybindings.md](keybindings.md) | Pi terminal bindings | `config/pi/keybindings.json` → `~/.pi/agent/keybindings.json` |
 | [extensions.md](extensions.md) | Pi extensions and snapshot behavior | `config/pi/extensions/`, `tools/popular-models/` |
 | [skills.md](skills.md) | Shared, Pi-only, AGY-only, and pinned external skills | `skills/`, `tools/skills.lock` |

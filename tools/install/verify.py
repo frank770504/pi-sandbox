@@ -238,7 +238,7 @@ class Verifier:
             pass
         self.result("Pi pi-jev package installed", isinstance(installed_package, dict) and installed_package.get("name") == "pi-jev")
         pi_sources = {
-            "AGENT.md": REPO_ROOT / "config/pi/AGENT.md",
+            "AGENTS.md": REPO_ROOT / "config/pi/AGENTS.md",
             "keybindings.json": REPO_ROOT / "config/pi/keybindings.json",
             "prompts/audit-sync.md": REPO_ROOT / "config/pi/prompts/audit-sync.md",
             "extensions/delete-guard.ts": REPO_ROOT / "config/pi/extensions/delete-guard.ts",

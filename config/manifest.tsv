@@ -15,7 +15,7 @@
 pi-settings	merge	config/pi/settings.template.json	~/.pi/agent/settings.json	managed keys only; additive packages; preserve unrelated keys; never set lastChangelogVersion
 pi-jev-package	runtime	-	pi install npm:pi-jev	install the declared package if it is not present
 pi-project-model	runtime	.pi/settings.json	.pi/settings.json	project-level default model loaded after project trust; no separate install
-pi-agent	copy	config/pi/AGENT.md	~/.pi/agent/AGENT.md	pi global instructions
+pi-agent	copy	config/pi/AGENTS.md	~/.pi/agent/AGENTS.md	Pi global instructions loaded across working directories
 pi-keybindings	copy	config/pi/keybindings.json	~/.pi/agent/keybindings.json	pi TUI keybindings
 pi-audit-sync-prompt	copy	config/pi/prompts/audit-sync.md	~/.pi/agent/prompts/audit-sync.md	global /audit-sync for current-repo install-behavior and machine-state audit; read-only, user defines desired state
 pi-delete-guard	copy	config/pi/extensions/delete-guard.ts	~/.pi/agent/extensions/delete-guard.ts	pi extension

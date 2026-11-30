@@ -135,6 +135,10 @@ import json,sys
 d=json.load(open(sys.argv[1])); assert d['lastChangelogVersion']=='fixture-version'; assert d['fixturePi']['retain'] is True; assert 'npm:fixture-package' in d['packages'] and 'npm:pi-jev' in d['packages']
 PY
 expect 'Pi Jev package installed by command shim' test -f "$HOME_TEST/.pi/agent/npm/node_modules/pi-jev/package.json"
+expect 'Pi global AGENTS.md matches repo source' cmp -s \
+  "$REPO_ROOT/config/pi/AGENTS.md" \
+  "$HOME_TEST/.pi/agent/AGENTS.md"
+expect 'Pi does not install unsupported singular AGENT.md' test ! -e "$HOME_TEST/.pi/agent/AGENT.md"
 expect 'Pi /audit-sync prompt matches repo source' cmp -s \
   "$REPO_ROOT/config/pi/prompts/audit-sync.md" \
   "$HOME_TEST/.pi/agent/prompts/audit-sync.md"

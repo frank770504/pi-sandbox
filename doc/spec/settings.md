@@ -52,7 +52,7 @@ Verify interactively in Pi with `/jev status`. The command should report automat
 
 ## Privacy and approval workflow
 
-The global Pi instructions are sourced from [`config/pi/AGENT.md`](../../config/pi/AGENT.md). They require repo-aware planning, privacy-minimized Jev evaluation for development planning, user approval, deterministic tests, and explicit permission for destructive operations. Automatic Jev routing sends a minimized task summary to TypeSafe; avoid including sensitive data in prompts or state sent to external services.
+The global Pi instructions are sourced from [`config/pi/AGENTS.md`](../../config/pi/AGENTS.md). They require repo-aware planning, privacy-minimized Jev evaluation for development planning, user approval, deterministic tests, and explicit permission for destructive operations. Automatic Jev routing sends a minimized task summary to TypeSafe; avoid including sensitive data in prompts or state sent to external services.
 
 ## Machine-local values intentionally excluded
 

@@ -47,7 +47,7 @@ before work begins.
 
 `session-snapshot` fires automatically at session start regardless of the
 Align→Plan→Wait flow; it only *reads* the project (plus writes under
-`~/.pi/snapshots/`), so it does not violate the AGENT.md no-edit-before-approval
+`~/.pi/snapshots/`), so it does not violate the AGENTS.md no-edit-before-approval
 rule.
 
 ## 3. `openrouter-sanitizer.ts` — sanitize provider context

@@ -1,6 +1,6 @@
 # Spec — Global Pi Instructions
 
-Canonical source: [`config/pi/AGENT.md`](../../config/pi/AGENT.md). Installed as `~/.pi/agent/AGENT.md` by `tools/install/install-pi.sh`.
+Canonical source: [`config/pi/AGENTS.md`](../../config/pi/AGENTS.md). Installed as `~/.pi/agent/AGENTS.md` by `tools/install/install-pi.sh`.
 
 The global instructions enforce:
 
