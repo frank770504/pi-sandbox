@@ -11,12 +11,22 @@ description: >-
 
 Apply these guidelines in priority order: **existing repository conventions and toolchain > idiomatic conventions of the target language/version > the defaults below.**
 
-## Core Principles
+## Structure & Flow
 
 - **Match the host codebase first:** Follow existing naming, module structure, error-handling patterns, type discipline, and configured formatters/linters rather than introducing a competing style.
-- **Keep changes simple and scoped:** Prefer the clearest direct solution for the task. Extract helpers when they isolate a cohesive responsibility or eliminate real duplication, not prematurely for one-off logic.
+- **Keep changes simple and scoped:** Prefer the clearest direct solution for the task. Extract helpers when they separate top-level orchestration from distinct sub-tasks, isolate a cohesive responsibility, or eliminate real duplication—not prematurely for trivial one-off logic.
 - **Prefer flat, readable control flow:** Use guard clauses and early returns to avoid deep nesting; keep functions focused and easy to scan.
+- **Keep interfaces minimal and idioms native:** Keep single-use helpers private to the file/module and promote only genuinely reusable helpers to shared modules. Prefer standard-library facilities appropriate to the target language version (e.g., structured path APIs, built-in collection predicates/iterators).
+
+## Data, APIs & Boundaries
+
 - **Model state honestly and explicitly:** Use the language's idiomatic types (booleans, enums/unions, `Option`/`Optional`/nullable references, `Result`/exceptions) rather than overloaded strings, magic values, or dummy placeholder objects that masquerade as valid data.
+- **Name non-obvious literals at the narrowest scope:** Replace unexplained magic numbers or literals with descriptive local variables or constants using the language's idiomatic naming. Promote them to module-level constants or configuration only when shared across multiple units or intentionally exposed as configurable parameters.
+- **Prefer public APIs over private internals:** Use documented public interfaces of libraries, frameworks, and modules rather than relying on private fields, undocumented internals, or reflective workarounds. Only fall back to private internals when no public equivalent exists, and document why.
 - **Validate real boundaries, not guaranteed invariants:** Validate external/untrusted inputs and genuine runtime failure modes at boundaries; avoid redundant checks already enforced by the compiler, type system, or framework.
-- **Keep interfaces minimal and idioms native:** Keep internal helpers private to the file/module unless broader reuse is needed, and prefer standard-library facilities appropriate to the target language version (e.g., structured path APIs, built-in collection predicates/iterators).
+
+## Fixes, Hygiene & Diagnostics
+
+- **Fix root causes minimally without silent behavior changes:** Address the verified root cause directly rather than stacking speculative defensive layers (e.g., manual resource flushes, arbitrary caps, redundant restarts) unless empirically proven necessary. Never silently alter or degrade user-visible output, fidelity, or contracts without explicit approval.
+- **Clean up after refactoring or removals:** Whenever simplifying or removing code, remove orphaned imports/dependencies, dead variables or helpers, and stale comments or documentation so everything stays accurate.
 - **Make errors and logs actionable:** Include enough operational context (component/operation, relevant identifier, and cause) to diagnose failures quickly, without exposing secrets or sensitive data.
