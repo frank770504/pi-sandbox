@@ -39,6 +39,17 @@ agy-plugin-enable	merge	config/agy/plugin-enable.template.json	~/.gemini/config/
 agy-plugin	link	config/agy/plugin/pi-sandbox-jev	~/.gemini/config/plugins/pi-sandbox-jev	plugin with rule, skill, and hooks
 agy-mcp	runtime	-	agy mcp registration pi-sandbox-jev	idempotent registration of the repo-built stdio server
 
+claude-instructions	copy	config/claude/CLAUDE.md	~/.claude/CLAUDE.md	Claude user-level workflow; installed only by the opt-in Claude component
+claude-settings	merge	config/claude/settings.template.json	~/.claude/settings.json	managed theme/editor/statusline and additive deny rules; preserve unrelated user keys
+claude-keybindings	copy	config/claude/keybindings.json	~/.claude/keybindings.json	Claude terminal bindings; conflicts are preserved and reported
+claude-statusline	copy	config/claude/statusline.py	~/.claude/statusline.py	small Python statusline renderer; no third-party runtime dependencies
+claude-common-catch-up	link	skills/common/catch-up-project	~/.claude/skills/catch-up-project	shared skill source; conflicting existing targets are preserved
+claude-common-grill-me	link	skills/common/grill-me	~/.claude/skills/grill-me	shared skill source; conflicting existing targets are preserved
+claude-common-coding-style	link	skills/common/coding-style	~/.claude/skills/coding-style	shared skill source; conflicting existing targets are preserved
+claude-code-review	link	tools/skills.lock	~/.claude/skills/code-review-skill	optional link to the verified pinned external skill clone
+claude-jev-skill	link	config/claude/skills/jev-development	~/.claude/skills/jev-development	manual only; installed only with --with-jev
+claude-jev-mcp	runtime	-	claude mcp add --scope user pi-sandbox-jev	manual opt-in; registers only the protected key-file path, never the key value
+
 shell-pi-snap	block	config/pi/shell/pi-snap.sh	~/.bashrc	managed pi-snap alias block
 shell-jev-auto	block	config/pi/shell/jev-auto.sh	~/.bashrc	managed PI_JEV_AUTO=1 block
 

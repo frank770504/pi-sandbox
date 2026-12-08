@@ -1,0 +1,25 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-keybindings.json",
+  "$docs": "https://code.claude.com/docs/en/keybindings",
+  "bindings": [
+    {
+      "context": "Chat",
+      "bindings": {
+        "shift+enter": "chat:newline",
+        "ctrl+j": "chat:newline",
+        "ctrl+s": "chat:submit"
+      }
+    },
+    {
+      "context": "Scroll",
+      "bindings": {
+        "alt+j": "scroll:pageDown",
+        "alt+k": "scroll:pageUp",
+        "alt+u": "scroll:fullPageUp",
+        "alt+e": "scroll:fullPageDown",
+        "alt+g": "scroll:top",
+        "ctrl+end": "scroll:bottom"
+      }
+    }
+  ]
+}

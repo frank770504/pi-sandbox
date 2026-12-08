@@ -91,14 +91,19 @@ tools/install/verify.sh --strict-credentials
 ./install.sh --all --check           # report drift without writing
 ./install.sh --all --no-external     # omit pinned third-party skills
 ./install.sh --all --migrate-existing # preserve old skill dirs, then link common sources
+./install.sh --claude              # opt-in Claude Code configuration only
+./install.sh --claude --dry-run    # preview Claude changes without writing
+./install.sh --claude --check      # check Claude configuration drift
+./install.sh --claude --with-jev   # explicitly enable manual Jev MCP use
 
 tools/install/install-pi.sh [--dry-run|--check]
 tools/install/install-agy.sh [--dry-run|--check|--build]
 tools/install/install-skills.sh [--dry-run|--check|--no-external|--migrate-existing]
-tools/install/verify.sh [--no-external] [--strict-credentials]
+bash tools/install/install-claude.sh [--dry-run|--check|--no-external|--with-jev]
+tools/install/verify.sh [--no-external] [--strict-credentials] [--claude|--claude-only]
 ```
 
-`./install.sh` with no arguments remains compatible with the original Pi-snap installer. Component installers are also available directly.
+`./install.sh` with no arguments remains compatible with the original Pi-snap installer. `--all` continues to install only the existing Pi, skills, and AGY components; Claude stays opt-in. The Claude installer preserves conflicting instruction/keybinding/skill files, merges only managed settings, and never configures authentication. `--with-jev` is an explicit opt-in and installs a manual skill plus a user-scope MCP registration that stores only the protected key-file path. Component installers are also available directly.
 
 ## What is managed
 
@@ -116,14 +121,17 @@ tools/install/verify.sh [--no-external] [--strict-credentials]
 | AGY CLI settings/keybindings | `config/agy/*.template.json` | `~/.gemini/antigravity-cli/` |
 | AGY Jev plugin | `config/agy/plugin/pi-sandbox-jev/` | `~/.gemini/config/plugins/pi-sandbox-jev` |
 | AGY MCP adapter | `tools/antigravity/jev-mcp/` | local stdio MCP registration `pi-sandbox-jev` |
-| Third-party skills | `tools/skills.lock` | pinned clones and skill links in Pi/AGY |
+| Claude Code instructions/settings/keybindings/statusline | `config/claude/` | `~/.claude/` or `$CLAUDE_CONFIG_DIR` (opt-in) |
+| Claude shared skills | `skills/common/` | `~/.claude/skills/` (opt-in links) |
+| Claude Jev integration | `config/claude/skills/jev-development/` + existing adapter | optional manual skill and user-scope MCP registration (`--with-jev`) |
+| Third-party skills | `tools/skills.lock` | pinned clones and skill links in Pi/AGY/Claude |
 | Rollback helper | `tools/pi-snap` | `~/.pi/agent/bin/pi-snap` |
 
 See [`config/manifest.tsv`](config/manifest.tsv) for the complete source/target/mode inventory.
 
 ## State intentionally kept outside the repository
 
-The installers never copy or commit provider credentials, TypeSafe keys, Pi auth, project trust decisions, AGY trusted workspaces, conversation history, or machine-specific model choices. AGY's `editor`, color scheme, notifications, status line, keybindings, plugin enablement, and its permission policy are managed: the shell-command allow/deny rules and the Jev MCP allow rules are merged into `permissions.allow`/`permissions.deny` **additively**, so existing user rules are preserved and never replaced. Its model, workspace trust, non-workspace access, and any other user settings are preserved.
+The installers never copy or commit provider credentials, TypeSafe keys, Pi auth, Claude authentication, project trust decisions, AGY trusted workspaces, conversation history, or machine-specific model choices. AGY's `editor`, color scheme, notifications, status line, keybindings, plugin enablement, and its permission policy are managed: the shell-command allow/deny rules and the Jev MCP allow rules are merged into `permissions.allow`/`permissions.deny` **additively**, so existing user rules are preserved and never replaced. Its model, workspace trust, non-workspace access, and any other user settings are preserved. Claude's opt-in installer manages only its documented personal preferences and deny rules, preserves unrelated settings, and does not add a broad shell allow rule. Organization-managed Claude policy remains authoritative.
 
 The managed AGY command policy (`config/agy/settings.template.json`) auto-allows `command(*)` and denies destructive commands (`rm -rf *`, `sudo *`, `dd *`, `mkfs *`, `chmod *`, `git push --force*`, `git reset --hard*`); deny rules win over the blanket allow.
 
@@ -148,6 +156,7 @@ pi-snap restore latest  # current state is snapshotted first
 ```bash
 bash tools/install/test.sh
 bash tools/install/test-skills.sh
+bash tools/install/test-claude.sh
 bash tools/install/test-e2e.sh
 cd tools/antigravity/jev-mcp
 npm run typecheck && npm test && npm run build
@@ -157,4 +166,5 @@ Run `test-e2e.sh` after the adapter is built; the normal `./install.sh --all` do
 
 - [Bootstrap/install specification](doc/spec/bootstrap.md)
 - [Pi and AGY spec index](doc/spec/README.md)
+- [Claude Code configuration spec](doc/spec/claude.md)
 - [Sandbox design record](doc/plan/archive/pi-sandbox-daily-tier-plan.md)

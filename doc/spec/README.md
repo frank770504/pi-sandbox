@@ -16,6 +16,7 @@ This repo describes and installs repo-managed Pi and Antigravity configuration. 
 | [skills.md](skills.md) | Shared, Pi-only, AGY-only, and pinned external skills | `skills/`, `tools/skills.lock` |
 | [bin-and-shell.md](bin-and-shell.md) | Pi-snap, shell blocks, installers, verifier | `tools/pi-snap`, `config/pi/shell/`, `tools/install/` |
 | [antigravity.md](antigravity.md) | AGY settings, keybindings, plugin, hooks, MCP, Jev behavior | `config/agy/`, `tools/antigravity/` |
+| [claude.md](claude.md) | Opt-in Claude Code settings, skills, keybindings, Jev, and validation | `config/claude/`, `tools/install/install-claude.sh` |
 
 ## Customization summary
 

@@ -1,0 +1,20 @@
+{
+  "theme": "dark",
+  "editorMode": "vim",
+  "statusLine": {
+    "type": "command",
+    "command": "python3 \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/statusline.py\"",
+    "padding": 1
+  },
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Bash(dd *)",
+      "Bash(mkfs *)",
+      "Bash(chmod *)",
+      "Bash(git push --force*)",
+      "Bash(git reset --hard*)"
+    ]
+  }
+}

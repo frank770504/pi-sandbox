@@ -23,6 +23,7 @@ if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ]; then
 Usage:
   ./install.sh                         install pi-snap only (legacy behavior)
   ./install.sh --all [options]         install Pi, AGY, and skills configuration
+  ./install.sh --claude [options]      install the opt-in Claude Code configuration
 
 Options for --all:
   --dry-run          show changes without writing
@@ -33,10 +34,21 @@ Options for --all:
   --link-popular     symlink the popular-models extension instead of copying
   --build            rebuild/typecheck/test the AGY Jev MCP adapter
 
+Options for --claude:
+  --dry-run          show changes without writing
+  --check            report drift without writing
+  --no-external      skip the pinned code-review skill
+  --with-jev         manually register the Jev MCP server and skill
+
 Component installers remain available under tools/install/.
 After installation, run tools/install/verify.sh.
 EOF
   exit 0
+fi
+
+if [ "$1" = "--claude" ]; then
+  shift
+  exec bash "$REPO_DIR/tools/install/install-claude.sh" "$@"
 fi
 
 [ "$1" = "--all" ] || {
