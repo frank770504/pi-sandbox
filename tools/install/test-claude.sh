@@ -57,6 +57,17 @@ printf '== install into temporary home ==\n'
 run_installer >/dev/null
 expect 'managed Claude instructions installed' test -f "$CLAUDE_TEST_DIR/CLAUDE.md"
 expect 'managed Claude keybindings installed' test -f "$CLAUDE_TEST_DIR/keybindings.json"
+expect 'Claude scroll keybindings use one-line and half-page parity' python3 - "$CLAUDE_TEST_DIR/keybindings.json" <<'PY'
+import json, sys
+bindings = json.load(open(sys.argv[1], encoding="utf-8"))["bindings"]
+scroll = next(b["bindings"] for b in bindings if b["context"] == "Scroll")
+assert scroll["alt+j"] == "scroll:lineDown"
+assert scroll["alt+k"] == "scroll:lineUp"
+assert scroll["alt+u"] == "scroll:halfPageUp"
+assert scroll["alt+e"] == "scroll:halfPageDown"
+assert scroll["alt+g"] == "scroll:top"
+assert scroll["ctrl+end"] == "scroll:bottom"
+PY
 expect 'managed statusline installed' test -f "$CLAUDE_TEST_DIR/statusline.py"
 expect 'common skills link to repo sources' test -L "$CLAUDE_TEST_DIR/skills/coding-style"
 expect 'pre-existing settings backup created' bash -c 'compgen -G "$1/settings.json.bak.*" >/dev/null' _ "$CLAUDE_TEST_DIR"

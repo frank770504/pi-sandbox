@@ -33,10 +33,10 @@ CLAUDE_KEYBINDINGS = {
         "ctrl+s": "chat:submit",
     },
     "Scroll": {
-        "alt+j": "scroll:pageDown",
-        "alt+k": "scroll:pageUp",
-        "alt+u": "scroll:fullPageUp",
-        "alt+e": "scroll:fullPageDown",
+        "alt+j": "scroll:lineDown",
+        "alt+k": "scroll:lineUp",
+        "alt+u": "scroll:halfPageUp",
+        "alt+e": "scroll:halfPageDown",
         "alt+g": "scroll:top",
         "ctrl+end": "scroll:bottom",
     },
@@ -417,6 +417,7 @@ class Verifier:
         self.check_equal_file(REPO_ROOT / "config/agy/GEMINI.md", home / ".gemini/GEMINI.md", "AGY managed file: GEMINI.md")
         agy_settings = self.load_json(agy_state / "settings.json", "AGY CLI settings JSON") or {}
         self.result("AGY editor mode", agy_settings.get("editor") == "vim")
+        self.result("AGY alt screen mode", agy_settings.get("altScreenMode") == "always")
         self.result("AGY dark color scheme", agy_settings.get("colorScheme") == "dark")
         self.result("AGY notifications enabled", agy_settings.get("notifications") is True)
         status_line = agy_settings.get("statusLine") or {}
@@ -443,6 +444,13 @@ class Verifier:
         keybindings = self.load_json(agy_state / "keybindings.json", "AGY keybindings JSON") or {}
         required_bindings = {
             "prompt.insert_newline": ["shift+enter", "ctrl+j"],
+            "navigation.up": ["up"],
+            "navigation.down": ["down"],
+            "navigation.half_page_up": ["shift+up"],
+            "navigation.half_page_down": ["shift+down"],
+            "navigation.go_to_top": ["ctrl+home"],
+            "navigation.go_to_bottom": ["ctrl+end"],
+            "subagent.jump_to_waiting": ["alt+j"],
             "vim.insert.submit": ["enter", "ctrl+s"],
             "item.rename": ["f2"],
             "item.delete": ["f4"],

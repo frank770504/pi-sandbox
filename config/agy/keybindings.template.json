@@ -1,5 +1,12 @@
 {
   "prompt.insert_newline": ["shift+enter", "ctrl+j"],
+  "navigation.up": ["up"],
+  "navigation.down": ["down"],
+  "navigation.half_page_up": ["shift+up"],
+  "navigation.half_page_down": ["shift+down"],
+  "navigation.go_to_top": ["ctrl+home"],
+  "navigation.go_to_bottom": ["ctrl+end"],
+  "subagent.jump_to_waiting": ["alt+j"],
   "vim.insert.submit": ["enter", "ctrl+s"],
   "item.rename": ["f2"],
   "item.delete": ["f4"]

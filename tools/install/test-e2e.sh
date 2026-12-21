@@ -147,11 +147,22 @@ expect 'Pi /audit-sync prompt matches repo source' cmp -s \
   "$HOME_TEST/.pi/agent/prompts/audit-sync.md"
 expect 'AGY unrelated settings and deny preserved' python3 - "$HOME_TEST/.gemini/antigravity-cli/settings.json" <<'PY'
 import json,sys
-d=json.load(open(sys.argv[1])); assert d['model']['name']=='fixture-model'; assert d['trustedWorkspaces']==['fixture-workspace']; assert 'command(sudo *)' in d['permissions']['deny']; assert 'command(rm -rf *)' in d['permissions']['deny']; assert 'command(*)' in d['permissions']['allow']; assert 'mcp(pi-sandbox-jev)' in d['permissions']['allow']; assert d['fixtureAgy']=='keep'; assert 'mcp(pi-sandbox-jev/jev_evaluate)' in d['permissions']['allow']
+d=json.load(open(sys.argv[1])); assert d['model']['name']=='fixture-model'; assert d['trustedWorkspaces']==['fixture-workspace']; assert 'command(sudo *)' in d['permissions']['deny']; assert 'command(rm -rf *)' in d['permissions']['deny']; assert 'command(*)' in d['permissions']['allow']; assert 'mcp(pi-sandbox-jev)' in d['permissions']['allow']; assert d['fixtureAgy']=='keep'; assert d['altScreenMode']=='always'; assert 'mcp(pi-sandbox-jev/jev_evaluate)' in d['permissions']['allow']
 PY
 expect 'AGY unrelated keybinding preserved' python3 - "$HOME_TEST/.gemini/antigravity-cli/keybindings.json" <<'PY'
 import json,sys
 assert json.load(open(sys.argv[1]))['fixture.key']==['f12']
+PY
+expect 'AGY navigation keybindings at factory defaults' python3 - "$HOME_TEST/.gemini/antigravity-cli/keybindings.json" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1]))
+assert d['navigation.up']==['up']
+assert d['navigation.down']==['down']
+assert d['navigation.half_page_up']==['shift+up']
+assert d['navigation.half_page_down']==['shift+down']
+assert d['navigation.go_to_top']==['ctrl+home']
+assert d['navigation.go_to_bottom']==['ctrl+end']
+assert d['subagent.jump_to_waiting']==['alt+j']
 PY
 expect 'no auth, trust, or TypeSafe secret generated' python3 - "$HOME_TEST" <<'PY'
 import pathlib,sys

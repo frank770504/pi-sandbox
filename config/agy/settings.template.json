@@ -1,4 +1,5 @@
 {
+  "altScreenMode": "always",
   "colorScheme": "dark",
   "editor": "vim",
   "notifications": true,

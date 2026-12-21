@@ -8,8 +8,8 @@ AGY's CLI state is under `~/.gemini/antigravity-cli/`:
 
 | Repo source | Live file | Managed values |
 |---|---|---|
-| `config/agy/settings.template.json` | `settings.json` | editor `vim`, dark color scheme, notifications, status line, shell-command allow/deny policy, Jev MCP allow rules |
-| `config/agy/keybindings.template.json` | `keybindings.json` | multiline input, Vim insert submit, conversation item rename/delete |
+| `config/agy/settings.template.json` | `settings.json` | editor `vim`, alt-screen mode `always` (whole TUI in alternate screen, enabling app-controlled scrolling/transcript mode), dark color scheme, notifications, status line, shell-command allow/deny policy, Jev MCP allow rules |
+| `config/agy/keybindings.template.json` | `keybindings.json` | multiline input, Vim insert submit, conversation item rename/delete, factory navigation/subagent defaults (`navigation.up/down`, `half_page_up/down`, `go_to_top/bottom`, `subagent.jump_to_waiting` on `alt+j`) |
 
 Global AGY instructions are copied from `config/agy/GEMINI.md` to `~/.gemini/GEMINI.md` (backing up any differing existing file first), covering the approval workflow and routing source-code work to the shared `coding-style` skill.
 

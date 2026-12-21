@@ -13,10 +13,10 @@
     {
       "context": "Scroll",
       "bindings": {
-        "alt+j": "scroll:pageDown",
-        "alt+k": "scroll:pageUp",
-        "alt+u": "scroll:fullPageUp",
-        "alt+e": "scroll:fullPageDown",
+        "alt+j": "scroll:lineDown",
+        "alt+k": "scroll:lineUp",
+        "alt+u": "scroll:halfPageUp",
+        "alt+e": "scroll:halfPageDown",
         "alt+g": "scroll:top",
         "ctrl+end": "scroll:bottom"
       }
